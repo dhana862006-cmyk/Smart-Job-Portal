@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Application Result</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+            background: linear-gradient(135deg, #0f766e, #14b8a6, #fb7185);
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .card {
+            width: 400px;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            background: rgba(255,255,255,0.1);
+        }
+
+        .good { color: green; }
+        .avg { color: yellow; }
+        .bad { color:red; }
+
+        button {
+            margin-top: 15px;
+            padding: 10px 20px;
+            border-radius: 20px;
+            border: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <h2>Skill Match Result</h2>
+
+    <h1>{{ match }}%</h1>
+
+    {% if match >= 70 %}
+        <p class="good">YOU ARE ELIGIBLE TO APPLY THIS JOB ✅</p>
+    {% elif match >= 40 %}
+        <p class="avg">PARTIALLY ELIGIBLE SO YOU THINK AND DECIDE AFTER CLICK  CONFIRM APPLY ⚠️</p>
+    {% else %}
+        <p class="bad">NOT ELIGIBLE YOU ARE CHOOSE ANOTHER JOB❌</p>
+    {% endif %}
+
+    <p><b>Matched:</b> {{ matched }}</p>
+    <p><b>Missing:</b> {{ missing }}</p>
+
+    <form method="POST" action="{% url 'confirm_apply' %}">
+        {% csrf_token %}
+        <button type="submit">Confirm Apply</button>
+    </form>
+
+    <br>
+    <a href="{% url 'jobs' %}" style="color:white;">← Go Back</a>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Applicants</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+
+            background: linear-gradient(135deg, #0f766e, #14b8a6, #fb7185);
+            color: white;
+        }
+
+       
+        .header {
+            text-align: center;
+            padding: 25px;
+        }
+
+        .logo {
+            width: 60px;
+            margin-bottom: 10px;
+        }
+
+        h1 {
+            margin: 0;
+        }
+
+        
+        .table-container {
+            width: 90%;
+            margin: 20px auto;
+            padding: 20px;
+            border-radius: 18px;
+
+          
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(15px);
+
+            box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            padding: 14px;
+            text-align: left;
+
+            background: rgba(255,255,255,0.2);
+            color: white;
+        }
+
+        td {
+            padding: 12px;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+        }
+
+        tr:hover {
+            background: rgba(255,255,255,0.1);
+        }
+
+        a {
+            color: #fff;
+            text-decoration: underline;
+        }
+
+       
+        .btn {
+            padding: 6px 12px;
+            border-radius: 20px;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            margin-right: 5px;
+            transition: 0.3s;
+        }
+
+        .approve {
+            background: linear-gradient(90deg, #10b981, #059669);
+            color: white;
+        }
+
+        .reject {
+            background: linear-gradient(90deg, #fb7185, #e11d48);
+            color: white;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="header">
+    <img src="https://cdn-icons-png.flaticon.com/512/4140/4140048.png" class="logo">
+    <h1>Applicants</h1>
+</div>
+
+<div class="table-container">
+
+<table>
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Company</th>
+        <th>Job</th>
+        <th>Skill</th>
+        <th>Resume</th>
+        <th>Status</th>
+        <th>Action</th>
+    </tr>
+
+    {% for i in applicants %}
+    <tr>
+        <td>{{ i.id }}</td>
+        <td>{{ i.Applicant_name }}</td>
+        <td>{{ i.company }}</td>
+        <td>{{ i.job_name }}</td>
+        <td>{{ i.domain_skill }}</td>
+
+        
+        <td>
+    {% if i.safe_resume %}
+        <a href="{{ i.safe_resume }}">Download</a>
+    {% else %}
+        <span style="color:red;">No Resume</span>
+    {% endif %}
+</td>
+        <td>{{ i.job_status }}</td>
+
+        <td>
+            <a href="{% url 'approve_applicant' i.id %}">
+                <button class="btn approve">Approve</button>
+            </a>
+
+            <a href="{% url 'reject_applicant' i.id %}">
+                <button class="btn reject">Reject</button>
+            </a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+</div>
+
+</body>
+</html>

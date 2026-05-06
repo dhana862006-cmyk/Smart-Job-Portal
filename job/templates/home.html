@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Smart Job Portal</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+        
+
+        body {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.8)),
+                        url('https://images.unsplash.com/photo-1498050108023-c5249f4df085');
+            background-size: cover;
+            background-position: center;
+            color: white;
+        }
+
+    
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 60px;
+        }
+        
+        .navbar h1 {
+            font-size: 26px;
+            font-weight: bold;
+            color: #00d4ff;
+        }
+
+        .nav-buttons a {
+            margin-left: 15px;
+            padding: 8px 16px;
+            border-radius: 20px;
+            text-decoration: none;
+            color: white;
+            border: 1px solid rgba(255,255,255,0.3);
+            transition: 0.3s;
+        }
+
+        .nav-buttons a:hover {
+            background: #00d4ff;
+            color: black;
+        }
+
+    
+        .hero {
+            height: 80vh;
+            display: flex;
+            align-items: center;
+            padding-left: 80px;
+        }
+
+        .hero-content {
+            max-width: 600px;
+        }
+
+        .hero h1 {
+            font-size: 60px;
+            line-height: 1.2;
+        }
+
+        .hero span {
+            color: #00d4ff;
+        }
+
+        .hero p {
+            margin-top: 20px;
+            font-size: 18px;
+            color: #ccc;
+        }
+
+    
+        .buttons {
+            margin-top: 30px;
+        }
+
+        .buttons a {
+            margin-right: 15px;
+            padding: 12px 25px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn-primary {
+            background: #00d4ff;
+            color: black;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 1px solid #00d4ff;
+            color: #00d4ff;
+        }
+
+        .btn-primary:hover {
+            background: #00aacc;
+        }
+
+        .btn-secondary:hover {
+            background: #00d4ff;
+            color: black;
+        }
+
+    </style>
+</head>
+
+<body>
+
+
+    <div class="navbar">
+        <h1> Smart Job Portal</h1>
+
+        <div class="nav-buttons">
+            <a href="/register/">Register</a>
+            <a href="/login/">Login</a>
+            <a href="/jobs/">Jobs</a>
+            <a href="/comlogin/">Company</a>
+          
+        </div>
+    </div>
+
+
+    <div class="hero">
+        <div class="hero-content">
+            <h1>Find Your <span>Dream Job</span><br>Today</h1>
+            <p>It does not matter how slowly you go as long as you do not stop  <span>Confucius<span</p>
+
+        </div>
+    </div>
+
+</body>
+</html>

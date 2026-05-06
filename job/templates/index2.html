@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Applicants List</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+
+           
+            background: linear-gradient(135deg, #ecfdf5, #d1fae5, #ffe4e6);
+        }
+
+       
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 40px;
+
+            background: linear-gradient(90deg, #22c55e, #ff4d6d);
+            color: white;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo {
+            width: 40px;
+        }
+
+        .brand {
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+       
+        h2 {
+            color: #065f46;
+            font-weight: bold;
+        }
+
+      
+        .card {
+            border-radius: 16px;
+            border: none;
+            background: white;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+       
+        .table thead {
+            background: linear-gradient(90deg, #22c55e, #ff4d6d);
+            color: white;
+        }
+
+        .table tbody tr:hover {
+            background: #f0fdf4;
+        }
+
+        td, th {
+            vertical-align: middle !important;
+        }
+
+        small {
+            color: #6b7280;
+        }
+
+       
+        .approved {
+            color: #16a34a;
+            font-weight: bold;
+        }
+
+        .rejected {
+            color: #e11d48;
+            font-weight: bold;
+        }
+
+        .pending {
+            color: #ca8a04;
+            font-weight: bold;
+        }
+
+    </style>
+</head>
+
+<body>
+
+
+<div class="top-bar">
+    <div class="logo-section">
+        <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" class="logo">
+        <div class="brand">Job Portal</div>
+    </div>
+</div>
+
+<div class="container mt-5">
+    <h2 class="text-center mb-4">Applicants</h2>
+
+    <div class="card">
+        <div class="card-body">
+
+            <table class="table text-center">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Company</th>
+                        <th>Job Name</th>
+                        <th>Skill</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for i in a %}
+                    <tr>
+
+                        <td>{{ i.Applicant_name }}</td>
+                        <td>{{ i.company }}</td>
+
+                        <td>
+                            {{ i.job_name }} <br>
+                            <small>ID: {{ i.job_id }}</small>
+                        </td>
+
+                        <td>{{ i.domain_skill }}</td>
+
+                        <td>
+                            {% if i.job_status == "approved" %}
+                                <span class="approved">✔ Approved</span>
+                            {% elif i.job_status == "rejected" %}
+                                <span class="rejected">✖ Rejected</span>
+                            {% else %}
+                                <span class="pending">⏳ Pending</span>
+                            {% endif %}
+                        </td>
+
+                    </tr>
+                    {% endfor %}
+                </tbody>
+
+            </table>
+
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

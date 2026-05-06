@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Applicant Search</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+
+            
+            background: linear-gradient(135deg, #0f766e, #14b8a6, #fb7185);
+            color: white;
+        }
+
+        
+        .search-box {
+            text-align: center;
+            padding: 30px;
+        }
+
+        .search-box input {
+            padding: 12px;
+            width: 250px;
+            border-radius: 12px;
+            border: none;
+            outline: none;
+
+            background: rgba(255,255,255,0.2);
+            color: white;
+        }
+
+        .search-box input::placeholder {
+            color: #eee;
+        }
+
+        .search-box button {
+            padding: 12px 20px;
+            border-radius: 20px;
+            border: none;
+            margin-left: 10px;
+
+            background: linear-gradient(90deg, #10b981, #fb7185);
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .search-box button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+        }
+
+        hr {
+            border: none;
+            height: 1px;
+            background: rgba(255,255,255,0.3);
+        }
+
+        h3 {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+      
+        #applicantList {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            padding: 20px;
+        }
+
+        .applicant {
+            width: 280px;
+            padding: 20px;
+            border-radius: 18px;
+
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(15px);
+
+            box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+            transition: 0.3s;
+        }
+
+        .applicant:hover {
+            transform: translateY(-8px) scale(1.03);
+            box-shadow: 
+                0 25px 60px rgba(0,0,0,0.6),
+                0 0 20px rgba(251,113,133,0.4);
+        }
+
+        .applicant b {
+            font-size: 18px;
+            color: #ffffff;
+        }
+
+        .applicant a {
+            color: #ffffff;
+            text-decoration: underline;
+            font-weight: bold;
+        }
+
+        p {
+            text-align: center;
+            color: #eee;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="search-box">
+    <form method="GET">
+        <input type="text" name="q" placeholder="Enter applicant name">
+        <button type="submit">Search</button>
+    </form>
+</div>
+
+<hr>
+
+<h3>Applicant Details</h3>
+
+<div id="applicantList">
+
+    {% if b %}
+        {% for i in b %}
+        <div class="applicant">
+
+            <b>{{ i.Applicant_name }}</b><br>
+
+            
+            Job ID: {{ i.job_id }}<br>
+            Job Name: {{ i.job_name }}<br>
+            Skills: {{ i.domain_skill }}<br>
+
+        
+            
+            company: {{i.company}}
+            <br>
+
+            Status: {{ i.job_status }}
+
+        </div>
+        {% endfor %}
+    {% else %}
+        <p>No applicants found</p>
+    {% endif %}
+
+</div>
+
+</body>
+</html>
